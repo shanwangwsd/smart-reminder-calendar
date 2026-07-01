@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Event</title>
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Edit Event</h1>
+                <p class="page-subtitle">Update this one-time event.</p>
+            </div>
+            <a class="button secondary" href="/events/{{ event.id }}/page">Back</a>
+        </div>
+
+        <form class="panel" method="post" action="/web/events/{{ event.id }}/edit">
+            <div class="form-grid">
+                <p class="field">
+                    <label>Title</label>
+                    <input type="text" name="title" value="{{ event.title }}" required>
+                </p>
+
+                <p class="field">
+                    <label>Event Time</label>
+                    <input type="datetime-local" name="event_time" value="{{ event.start_time.strftime('%Y-%m-%dT%H:%M') }}" required>
+                </p>
+
+                <p class="field">
+                    <label>Location</label>
+                    <input type="text" name="location" value="{{ event.location }}">
+                </p>
+
+                <p class="field">
+                    <label>Category</label>
+                    <input type="text" name="category" value="{{ event.category }}">
+                </p>
+
+                <p class="field full">
+                    <label>Description</label>
+                    <textarea name="description">{{ event.description }}</textarea>
+                </p>
+            </div>
+
+            <div class="actions">
+                <button class="primary" type="submit">Save Event</button>
+                <a class="button secondary" href="/events/{{ event.id }}/page">Cancel</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

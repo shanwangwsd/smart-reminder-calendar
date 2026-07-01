@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Events</title>
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Events</h1>
+                <p class="page-subtitle">Manage one-time events, reminders, and checklists.</p>
+            </div>
+            <a class="button primary" href="/events/new">Create New Event</a>
+        </div>
+
+        <div class="item-grid">
+            {% for event in events %}
+                <article class="item-card">
+                    <div class="page-header" style="margin-bottom: 8px;">
+                        <h2>{{ event.title }}</h2>
+                        <span class="badge">{{ event.status }}</span>
+                    </div>
+                    <div class="meta">
+                        <span>Time: {{ event.start_time }}</span>
+                        <span>Location: {{ event.location or "No location" }}</span>
+                        <span>Category: {{ event.category }}</span>
+                    </div>
+                    <div class="actions">
+                        <a class="button secondary" href="/events/{{ event.id }}/page">Open</a>
+                        <a class="button secondary" href="/events/{{ event.id }}/edit">Edit</a>
+                    </div>
+                </article>
+            {% else %}
+                <div class="empty-state">No events yet. Create your first event to see it here.</div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

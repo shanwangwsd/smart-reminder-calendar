@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Reminder</title>
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Edit Event Reminder</h1>
+                <p class="page-subtitle">Adjust the email reminder for this event.</p>
+            </div>
+            <a class="button secondary" href="/events/{{ reminder.event_id }}/page">Back</a>
+        </div>
+
+        <form class="panel" method="post" action="/web/reminders/{{ reminder.id }}/edit">
+            <div class="form-grid">
+                <p class="field">
+                    <label>Minutes Before</label>
+                    <input type="number" name="minutes_before" value="{{ reminder.minutes_before }}" required>
+                </p>
+
+                <p class="field full">
+                    <label>Message</label>
+                    <textarea name="message">{{ reminder.message }}</textarea>
+                </p>
+            </div>
+
+            <div class="actions">
+                <button class="primary" type="submit">Save Reminder</button>
+                <a class="button secondary" href="/events/{{ reminder.event_id }}/page">Cancel</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

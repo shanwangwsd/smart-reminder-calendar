@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Create Routine</title>
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Create Routine</h1>
+                <p class="page-subtitle">Set up a repeated activity with one or more email reminder times.</p>
+            </div>
+            <a class="button secondary" href="/routines">Back to Routines</a>
+        </div>
+
+        <form method="post" action="/web/routines">
+            <section class="panel">
+                <h2 class="section-title">Routine Details</h2>
+                <div class="form-grid">
+                    <p class="field">
+                        <label>Title</label>
+                        <input type="text" name="title" required>
+                    </p>
+
+                    <p class="field">
+                        <label>Category</label>
+                        <input type="text" name="category" value="study">
+                    </p>
+
+                    <p class="field">
+                        <label>Start Date</label>
+                        <input type="date" name="start_date">
+                    </p>
+
+                    <p class="field">
+                        <label>End Date</label>
+                        <input type="date" name="end_date">
+                    </p>
+
+                    <p class="field full">
+                        <label>Description</label>
+                        <textarea name="description"></textarea>
+                    </p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2 class="section-title">AI Email Content</h2>
+                <div class="form-grid">
+                    <div class="field full checkbox-field">
+                        <input type="checkbox" id="ai_enabled" name="ai_enabled">
+                        <label for="ai_enabled">Use AI generated content in reminder emails</label>
+                    </div>
+
+                    <p class="field full">
+                        <label>AI Instruction</label>
+                        <textarea name="ai_instruction" placeholder="Example: 根据这个 routine 生成一句温柔但坚定的中文提醒，不超过40字。"></textarea>
+                    </p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="page-header">
+                    <h2 class="section-title">Reminder Time Points</h2>
+                    <button class="secondary" type="button" onclick="addRoutineReminder()">Add Reminder Time</button>
+                </div>
+
+                <div id="routine-reminders">
+                    <div class="dynamic-row routine-row">
+                        <p class="field">
+                            <label>Repeat Type</label>
+                            <select name="reminder_repeat_type">
+                                <option value="daily">Daily</option>
+                                <option value="weekdays">Weekdays</option>
+                                <option value="weekly">Weekly</option>
+                            </select>
+                        </p>
+                        <p class="field">
+                            <label>Time of Day</label>
+                            <input type="time" name="reminder_time_of_day">
+                        </p>
+                        <p class="field">
+                            <label>Message</label>
+                            <input type="text" name="reminder_message" placeholder="背单词">
+                        </p>
+                        <button class="secondary" type="button" onclick="removeRow(this)">Remove</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="actions">
+                <button class="primary" type="submit">Create Routine</button>
+                <a class="button secondary" href="/routines">Cancel</a>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        function removeRow(button) {
+            button.parentElement.remove();
+        }
+
+        function addRoutineReminder() {
+            const container = document.getElementById("routine-reminders");
+            const row = document.createElement("div");
+            row.className = "dynamic-row routine-row";
+            row.innerHTML = `
+                <p class="field">
+                    <label>Repeat Type</label>
+                    <select name="reminder_repeat_type">
+                        <option value="daily">Daily</option>
+                        <option value="weekdays">Weekdays</option>
+                        <option value="weekly">Weekly</option>
+                    </select>
+                </p>
+                <p class="field">
+                    <label>Time of Day</label>
+                    <input type="time" name="reminder_time_of_day">
+                </p>
+                <p class="field">
+                    <label>Message</label>
+                    <input type="text" name="reminder_message" placeholder="Reminder message">
+                </p>
+                <button class="secondary" type="button" onclick="removeRow(this)">Remove</button>
+            `;
+            container.appendChild(row);
+        }
+    </script>
+</body>
+</html>

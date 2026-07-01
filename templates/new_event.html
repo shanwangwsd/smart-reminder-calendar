@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Create Event</title>
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Create Event</h1>
+                <p class="page-subtitle">Create a one-time event with email reminders and a checklist.</p>
+            </div>
+            <a class="button secondary" href="/events">Back to Events</a>
+        </div>
+
+        <form method="post" action="/web/events">
+            <section class="panel">
+                <h2 class="section-title">Event Details</h2>
+                <div class="form-grid">
+                    <p class="field">
+                        <label>Title</label>
+                        <input type="text" name="title" required>
+                    </p>
+
+                    <p class="field">
+                        <label>Event Time</label>
+                        <input type="datetime-local" name="event_time" required>
+                    </p>
+
+                    <p class="field">
+                        <label>Location</label>
+                        <input type="text" name="location">
+                    </p>
+
+                    <p class="field">
+                        <label>Category</label>
+                        <input type="text" name="category" value="study">
+                    </p>
+
+                    <p class="field full">
+                        <label>Description</label>
+                        <textarea name="description"></textarea>
+                    </p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="page-header">
+                    <h2 class="section-title">Email Reminders</h2>
+                    <button class="secondary" type="button" onclick="addReminder()">Add Reminder</button>
+                </div>
+
+                <div id="reminders">
+                    <div class="dynamic-row">
+                        <p class="field">
+                            <label>Minutes Before</label>
+                            <input type="number" name="reminder_minutes" value="10" min="0">
+                        </p>
+                        <p class="field">
+                            <label>Message</label>
+                            <input type="text" name="reminder_message" value="准备开始。">
+                        </p>
+                        <button class="secondary" type="button" onclick="removeRow(this)">Remove</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="page-header">
+                    <h2 class="section-title">Checklist</h2>
+                    <button class="secondary" type="button" onclick="addChecklistItem()">Add Item</button>
+                </div>
+
+                <div id="checklist">
+                    <div class="dynamic-row two">
+                        <p class="field">
+                            <label>Checklist Item</label>
+                            <input type="text" name="checklist_items" placeholder="Laptop, notes, files...">
+                        </p>
+                        <button class="secondary" type="button" onclick="removeRow(this)">Remove</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="actions">
+                <button class="primary" type="submit">Create Event</button>
+                <a class="button secondary" href="/events">Cancel</a>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        function removeRow(button) {
+            button.parentElement.remove();
+        }
+
+        function addReminder() {
+            const container = document.getElementById("reminders");
+            const row = document.createElement("div");
+            row.className = "dynamic-row";
+            row.innerHTML = `
+                <p class="field">
+                    <label>Minutes Before</label>
+                    <input type="number" name="reminder_minutes" min="0">
+                </p>
+                <p class="field">
+                    <label>Message</label>
+                    <input type="text" name="reminder_message" placeholder="Reminder message">
+                </p>
+                <button class="secondary" type="button" onclick="removeRow(this)">Remove</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function addChecklistItem() {
+            const container = document.getElementById("checklist");
+            const row = document.createElement("div");
+            row.className = "dynamic-row two";
+            row.innerHTML = `
+                <p class="field">
+                    <label>Checklist Item</label>
+                    <input type="text" name="checklist_items">
+                </p>
+                <button class="secondary" type="button" onclick="removeRow(this)">Remove</button>
+            `;
+            container.appendChild(row);
+        }
+    </script>
+</body>
+</html>

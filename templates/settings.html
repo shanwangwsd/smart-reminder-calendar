@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Settings</title>
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Settings</h1>
+                <p class="page-subtitle">Configure the Gmail account used for reminder emails.</p>
+            </div>
+        </div>
+
+        <section class="panel">
+            <h2 class="section-title">Email</h2>
+            <form method="post" action="/web/settings">
+                <div class="form-grid">
+                    <p class="field">
+                        <label>Your Name</label>
+                        <input type="text" name="name" value="{{ settings.name if settings else '' }}">
+                    </p>
+
+                    <p class="field">
+                        <label>Gmail Address</label>
+                        <input type="email" name="gmail_address" value="{{ settings.gmail_address if settings else '' }}">
+                    </p>
+
+                    <p class="field full">
+                        <label>Gmail App Password</label>
+                        <input type="password" name="gmail_app_password" value="{{ settings.gmail_app_password if settings else '' }}">
+                    </p>
+                </div>
+
+                <h2 class="section-title" style="margin-top: 24px;">AI Provider</h2>
+
+                <div class="form-grid">
+                    <p class="field full">
+                        <label>Provider</label>
+                        <select id="ai_provider" name="ai_provider" onchange="updateProviderFields()">
+                            <option value="openai" {% if not settings or settings.ai_provider == "openai" %}selected{% endif %}>OpenAI</option>
+                            <option value="gemini" {% if settings and settings.ai_provider == "gemini" %}selected{% endif %}>Gemini</option>
+                        </select>
+                    </p>
+
+                    <div id="openai-fields" class="field full provider-fields">
+                        <div class="item-card">
+                            <h3>OpenAI</h3>
+                            <div class="form-grid">
+                                <p class="field">
+                                    <label>API Key</label>
+                                    <input type="password" name="openai_api_key" value="{{ settings.openai_api_key if settings else '' }}" placeholder="sk-...">
+                                </p>
+
+                                <p class="field">
+                                    <label>Model</label>
+                                    <input type="text" name="openai_model" value="{{ settings.openai_model if settings and settings.openai_model else 'gpt-4.1-mini' }}">
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="gemini-fields" class="field full provider-fields">
+                        <div class="item-card">
+                            <h3>Gemini</h3>
+                            <div class="form-grid">
+                                <p class="field">
+                                    <label>API Key</label>
+                                    <input type="password" name="gemini_api_key" value="{{ settings.gemini_api_key if settings else '' }}" placeholder="AI Studio API key">
+                                </p>
+
+                                <p class="field">
+                                    <label>Model</label>
+                                    <input type="text" name="gemini_model" value="{{ settings.gemini_model if settings and settings.gemini_model else 'gemini-3.5-flash' }}">
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="primary" type="submit">Save Settings</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2 class="section-title">Test Email</h2>
+            <p class="page-subtitle">Send a test message to confirm the Gmail settings work.</p>
+            <form method="post" action="/web/settings/test-email">
+                <div class="actions">
+                    <button class="secondary" type="submit">Send Test Email</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        function updateProviderFields() {
+            const provider = document.getElementById("ai_provider").value;
+            document.getElementById("openai-fields").hidden = provider !== "openai";
+            document.getElementById("gemini-fields").hidden = provider !== "gemini";
+        }
+
+        updateProviderFields();
+    </script>
+</body>
+</html>

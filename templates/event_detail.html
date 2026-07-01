@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ event.title }}</title>
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">{{ event.title }}</h1>
+                <p class="page-subtitle">One-time event</p>
+            </div>
+            <div class="actions" style="margin-top: 0;">
+                <a class="button secondary" href="/events/{{ event.id }}/edit">Edit Event</a>
+                <form class="inline-form" method="post" action="/web/events/{{ event.id }}/delete">
+                    <button class="danger" type="submit" onclick="return confirm('Delete this event?')">Delete</button>
+                </form>
+            </div>
+        </div>
+
+        <section class="panel">
+            <h2 class="section-title">Details</h2>
+            <div class="meta">
+                <span class="badge">{{ event.status }}</span>
+                <span>Time: {{ event.start_time }}</span>
+                <span>Location: {{ event.location or "No location" }}</span>
+                <span>Category: {{ event.category }}</span>
+            </div>
+            <p>{{ event.description or "No description." }}</p>
+        </section>
+
+        <section class="panel">
+            <div class="page-header">
+                <h2 class="section-title">Reminders</h2>
+            </div>
+
+            <div class="row-list">
+                {% for reminder in event.reminders %}
+                    <div class="item-card">
+                        <div class="meta">
+                            <span class="badge warning">{{ reminder.minutes_before }} minutes before</span>
+                            <span class="badge">{{ reminder.status }}</span>
+                        </div>
+                        <p>{{ reminder.message or "No message." }}</p>
+                        <div class="actions">
+                            <a class="button secondary" href="/reminders/{{ reminder.id }}/edit">Edit</a>
+                            <form class="inline-form" method="post" action="/web/reminders/{{ reminder.id }}/delete">
+                                <button class="danger" type="submit" onclick="return confirm('Delete this reminder?')">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="empty-state">No reminders yet.</div>
+                {% endfor %}
+            </div>
+
+            <h3 class="section-title" style="margin-top: 22px;">Add Reminder</h3>
+            <form method="post" action="/web/events/{{ event.id }}/reminders">
+                <input type="hidden" name="reminder_type" value="relative">
+                <input type="hidden" name="repeat_type" value="once">
+                <div class="form-grid">
+                    <p class="field">
+                        <label>Minutes Before Event</label>
+                        <input type="number" name="minutes_before" placeholder="10">
+                    </p>
+                    <p class="field">
+                        <label>Message</label>
+                        <input type="text" name="message" placeholder="Reminder message">
+                    </p>
+                </div>
+                <div class="actions">
+                    <button class="primary" type="submit">Add Reminder</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2 class="section-title">Checklist</h2>
+
+            <div class="row-list">
+                {% for item in event.checklist_items %}
+                    <div class="item-card">
+                        <div class="meta">
+                            {% if item.is_checked %}
+                                <span class="badge success">Done</span>
+                            {% else %}
+                                <span class="badge warning">Open</span>
+                            {% endif %}
+                            <span>{{ item.content }}</span>
+                        </div>
+                        <div class="actions">
+                            {% if item.is_checked %}
+                                <form class="inline-form" method="post" action="/web/checklist/{{ item.id }}/uncheck">
+                                    <button class="secondary" type="submit">Uncheck</button>
+                                </form>
+                            {% else %}
+                                <form class="inline-form" method="post" action="/web/checklist/{{ item.id }}/check">
+                                    <button class="secondary" type="submit">Mark Done</button>
+                                </form>
+                            {% endif %}
+                            <a class="button secondary" href="/checklist/{{ item.id }}/edit">Edit</a>
+                            <form class="inline-form" method="post" action="/web/checklist/{{ item.id }}/delete">
+                                <button class="danger" type="submit" onclick="return confirm('Delete this checklist item?')">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="empty-state">No checklist items yet.</div>
+                {% endfor %}
+            </div>
+
+            <h3 class="section-title" style="margin-top: 22px;">Add Checklist Item</h3>
+            <form method="post" action="/web/events/{{ event.id }}/checklist">
+                <div class="form-grid">
+                    <p class="field full">
+                        <label>Content</label>
+                        <input type="text" name="content" required>
+                    </p>
+                </div>
+                <div class="actions">
+                    <button class="primary" type="submit">Add Item</button>
+                </div>
+            </form>
+        </section>
+
+        <a class="button secondary" href="/events">Back to Events</a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+apscheduler
+fastapi
+google-genai
+jinja2
+openai
+psycopg2-binary
+python-dotenv
+python-multipart
+sqlalchemy
+uvicorn

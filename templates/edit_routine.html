@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Routine</title>
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Edit Routine</h1>
+                <p class="page-subtitle">Update repeat rules and routine metadata.</p>
+            </div>
+            <a class="button secondary" href="/routines/{{ routine.id }}/page">Back</a>
+        </div>
+
+        <form class="panel" method="post" action="/web/routines/{{ routine.id }}/edit">
+            <div class="form-grid">
+                <p class="field">
+                    <label>Title</label>
+                    <input type="text" name="title" value="{{ routine.title }}" required>
+                </p>
+
+                <p class="field">
+                    <label>Category</label>
+                    <input type="text" name="category" value="{{ routine.category }}">
+                </p>
+
+                <p class="field">
+                    <label>Status</label>
+                    <select name="status">
+                        <option value="active" {% if routine.status == "active" %}selected{% endif %}>Active</option>
+                        <option value="paused" {% if routine.status == "paused" %}selected{% endif %}>Paused</option>
+                        <option value="completed" {% if routine.status == "completed" %}selected{% endif %}>Completed</option>
+                    </select>
+                </p>
+
+                <p class="field">
+                    <label>Start Date</label>
+                    <input type="date" name="start_date" value="{% if routine.start_date %}{{ routine.start_date.strftime('%Y-%m-%d') }}{% endif %}">
+                </p>
+
+                <p class="field">
+                    <label>End Date</label>
+                    <input type="date" name="end_date" value="{% if routine.end_date %}{{ routine.end_date.strftime('%Y-%m-%d') }}{% endif %}">
+                </p>
+
+                <p class="field full">
+                    <label>Description</label>
+                    <textarea name="description">{{ routine.description or "" }}</textarea>
+                </p>
+
+                <div class="field full checkbox-field">
+                    <input type="checkbox" id="ai_enabled" name="ai_enabled" {% if routine.ai_enabled %}checked{% endif %}>
+                    <label for="ai_enabled">Use AI generated content in reminder emails</label>
+                </div>
+
+                <p class="field full">
+                    <label>AI Instruction</label>
+                    <textarea name="ai_instruction" placeholder="Example: 根据这个 routine 生成一句温柔但坚定的中文提醒，不超过40字。">{{ routine.ai_instruction or "" }}</textarea>
+                </p>
+            </div>
+
+            <div class="actions">
+                <button class="primary" type="submit">Save Routine</button>
+                <a class="button secondary" href="/routines/{{ routine.id }}/page">Cancel</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Routine Reminder</title>
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Edit Routine Reminder</h1>
+                <p class="page-subtitle">Change when this routine reminder email is sent.</p>
+            </div>
+            <a class="button secondary" href="/routines/{{ reminder.routine_id }}/page">Back</a>
+        </div>
+
+        <form class="panel" method="post" action="/web/routine-reminders/{{ reminder.id }}/edit">
+            <div class="form-grid">
+                <p class="field">
+                    <label>Repeat Type</label>
+                    <select name="repeat_type">
+                        <option value="daily" {% if reminder.repeat_type == "daily" %}selected{% endif %}>Daily</option>
+                        <option value="weekdays" {% if reminder.repeat_type == "weekdays" %}selected{% endif %}>Weekdays</option>
+                        <option value="weekly" {% if reminder.repeat_type == "weekly" %}selected{% endif %}>Weekly</option>
+                    </select>
+                </p>
+
+                <p class="field">
+                    <label>Time of Day</label>
+                    <input type="time" name="time_of_day" value="{{ reminder.time_of_day }}" required>
+                </p>
+
+                <p class="field full">
+                    <label>Message</label>
+                    <textarea name="message">{{ reminder.message or "" }}</textarea>
+                </p>
+            </div>
+
+            <div class="actions">
+                <button class="primary" type="submit">Save Reminder</button>
+                <a class="button secondary" href="/routines/{{ reminder.routine_id }}/page">Cancel</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

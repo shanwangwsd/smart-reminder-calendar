@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Routines</title>
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Routines</h1>
+                <p class="page-subtitle">Manage repeated activities and their email reminder times.</p>
+            </div>
+            <a class="button primary" href="/routines/new">Create New Routine</a>
+        </div>
+
+        <div class="item-grid">
+            {% for routine in routines %}
+                <article class="item-card">
+                    <div class="page-header" style="margin-bottom: 8px;">
+                        <h2>{{ routine.title }}</h2>
+                        <span class="badge">{{ routine.status }}</span>
+                    </div>
+                    <div class="meta">
+                        <span>Category: {{ routine.category }}</span>
+                        <span>Start: {{ routine.start_date or "Any time" }}</span>
+                        <span>End: {{ routine.end_date or "No end date" }}</span>
+                    </div>
+                    <p>{{ routine.description or "No description." }}</p>
+                    <div class="actions">
+                        <a class="button secondary" href="/routines/{{ routine.id }}/page">Open</a>
+                        <a class="button secondary" href="/routines/{{ routine.id }}/edit">Edit</a>
+                    </div>
+                </article>
+            {% else %}
+                <div class="empty-state">No routines yet. Create a routine to schedule repeated reminders.</div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
